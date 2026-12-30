@@ -1,13 +1,4 @@
-import fs from "node:fs";
-
-const input = process.env.MAKEFUN_INPUT_DIR;
-const output = process.env.MAKEFUN_OUTPUT_DIR;
-const [name] = fs.readdirSync(input);
-const bytes = fs.readFileSync(`${input}/${name}`);
-
-fs.writeFileSync(
-  `${output}/${name.slice(0, -3)}.out`,
-  bytes.map((byte) =>
-    (byte | 32) >= 97 && (byte | 32) <= 122 ? byte ^ 32 : byte,
-  ),
-);
+import { readdirSync, readFileSync, writeFileSync } from "fs";
+const [n] = readdirSync("/input");
+const b = readFileSync(`/input/${n}`);
+writeFileSync(`/output/${n.slice(0, -3)}.out`, b.map(x => ((x | 32) - 97) >>> 0 < 26 ? x ^ 32 : x));
