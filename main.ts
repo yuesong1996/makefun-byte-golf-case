@@ -1,4 +1,4 @@
 import { readdirSync, readFileSync, writeFileSync } from "fs";
-const [n] = readdirSync("/input");
-const b = readFileSync(`/input/${n}`);
-writeFileSync(`/output/${n.slice(0, -3)}.out`, b.map(x => ((x | 32) - 97) >>> 0 < 26 ? x ^ 32 : x));
+const [f] = readdirSync("/input");
+const d = readFileSync(`/input/${f}`);
+writeFileSync(`/output/${f.slice(0,-3)}.out`, d.map(c => ((c | 32) - 97) >>> 0 < 26 ? c ^ 32 : c));
